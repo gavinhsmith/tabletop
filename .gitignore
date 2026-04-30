@@ -15,3 +15,12 @@ node_modules
 
 #!.yarn/cache
 .pnp.*
+
+# Build artifacts
+dist
+docs
+coverage
+
+# Playwright
+test-results
+playwright-report
