@@ -10,6 +10,11 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.cjs",
       "types": "./dist/index.d.ts"
+    },
+    "./sqlite": {
+      "import": "./dist/sqlite/index.mjs",
+      "require": "./dist/sqlite/index.cjs",
+      "types": "./dist/sqlite/index.d.ts"
     }
   },
   "files": [
@@ -24,13 +29,28 @@
     "docs": "typedoc",
     "clean": "rm -rf dist docs"
   },
+  "peerDependencies": {
+    "better-sqlite3": ">=9.0.0"
+  },
+  "peerDependenciesMeta": {
+    "better-sqlite3": {
+      "optional": true
+    }
+  },
+  "dependenciesMeta": {
+    "better-sqlite3": {
+      "built": true
+    }
+  },
   "packageManager": "yarn@4.14.1",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@rollup/plugin-commonjs": "^29.0.2",
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@rollup/plugin-typescript": "^12.3.0",
+    "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^25.6.0",
+    "better-sqlite3": "^12.9.0",
     "eslint": "^10.2.1",
     "eslint-config-prettier": "^10.1.8",
     "prettier": "^3.8.3",
