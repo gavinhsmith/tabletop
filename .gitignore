@@ -19,8 +19,3 @@ node_modules
 # Build artifacts
 dist
 docs
-coverage
-
-# Playwright
-test-results
-playwright-report
