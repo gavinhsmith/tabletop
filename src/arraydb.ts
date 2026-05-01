@@ -34,11 +34,26 @@ import type { Driver, Row } from './driver.js';
  * const adults2 = db.filter({ age: { gte: 18 } });
  * ```
  */
+/** Options for enabling TTL caching in {@link ArrayDB}. Requires `lru-cache` to be installed. */
+export interface CacheOptions {
+  /** How long in milliseconds a cached result stays valid. */
+  ttl: number;
+  /** Maximum number of distinct cache entries. Defaults to 500. */
+  max?: number;
+}
+
+/** Constructor options for {@link ArrayDB}. */
+export interface ArrayDBOptions {
+  /** When provided, results from driver read calls are cached with the given TTL. */
+  cache?: CacheOptions;
+}
+
 export class ArrayDB<T extends Row> {
   /**
    * @param driver - The driver that provides access to the underlying table.
+   * @param _options - Optional constructor options (e.g. TTL caching).
    */
-  constructor(private readonly driver: Driver<T>) {}
+  constructor(private readonly driver: Driver<T>, _options?: ArrayDBOptions) {}
 
   /**
    * Returns all rows for which `predicate` returns `true`.

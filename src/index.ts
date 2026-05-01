@@ -21,6 +21,7 @@
  */
 
 export { ArrayDB } from './arraydb.js';
+export type { CacheOptions, ArrayDBOptions } from './arraydb.js';
 export type { Driver, Row } from './driver.js';
 export { matchesFilter } from './filter.js';
 export type { Filter, FieldFilter, FieldFilters } from './filter.js';
