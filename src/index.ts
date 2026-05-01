@@ -1,13 +1,13 @@
 /**
- * @module arraydb
+ * @module tabletop
  *
- * Core exports for `arraydb`: the {@link ArrayDB} wrapper class and the
+ * Core exports for `tabletop`: the {@link ArrayDB} wrapper class and the
  * {@link Driver} interface needed to implement custom database backends.
  *
  * @example
  * ```ts
- * import { ArrayDB } from 'arraydb';
- * import { SQLiteDriver } from 'arraydb/sqlite';
+ * import { ArrayDB } from 'tabletop';
+ * import { SQLiteDriver } from 'tabletop/sqlite';
  * import Database from 'better-sqlite3';
  *
  * type Product = { id: number; name: string; price: number };

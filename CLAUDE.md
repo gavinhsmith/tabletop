@@ -1,4 +1,4 @@
-# arraydb
+# tabletop
 
 A TypeScript library for querying databases using JavaScript array methods (`filter`, `map`, `find`, etc.) through a pluggable driver abstraction.
 
@@ -68,8 +68,8 @@ test/
 
 | Import path     | Entry point              |
 |-----------------|--------------------------|
-| `arraydb`       | `dist/index.{cjs,mjs}`   |
-| `arraydb/sqlite`| `dist/sqlite/index.{cjs,mjs}` |
+| `tabletop`       | `dist/index.{cjs,mjs}`   |
+| `tabletop/sqlite`| `dist/sqlite/index.{cjs,mjs}` |
 
 ## Adding a New Driver
 

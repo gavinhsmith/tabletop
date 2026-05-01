@@ -1,4 +1,4 @@
-# arraydb
+# tabletop
 
 A TypeScript library for querying databases using familiar JavaScript array methods (`filter`, `find`, `map`, etc.) through a pluggable driver abstraction. Push filters down to the database when possible; fall back to in-memory evaluation when a driver doesn't support a particular optimization.
 
@@ -14,9 +14,9 @@ A TypeScript library for querying databases using familiar JavaScript array meth
 ## Installation
 
 ```bash
-npm install arraydb
+npm install tabletop
 # or
-yarn add arraydb
+yarn add tabletop
 ```
 
 For SQLite support:
@@ -31,7 +31,7 @@ npm install --save-dev @types/better-sqlite3
 ### Using the SQLite Driver
 
 ```ts
-import { SQLiteDriver } from 'arraydb/sqlite';
+import { SQLiteDriver } from 'tabletop/sqlite';
 import Database from 'better-sqlite3';
 
 // Open your database
@@ -50,7 +50,7 @@ db.exec(`
 db.prepare('INSERT INTO users (name, age) VALUES (?, ?)').run('Alice', 30);
 db.prepare('INSERT INTO users (name, age) VALUES (?, ?)').run('Bob', 25);
 
-// Query using arraydb
+// Query using tabletop
 const driver = new SQLiteDriver(db, 'users');
 
 // Filter with automatic pushdown to SQL

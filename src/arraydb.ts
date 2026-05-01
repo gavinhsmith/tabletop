@@ -20,8 +20,8 @@ import type { Driver, Row } from './driver.js';
  * @example
  * ```ts
  * import Database from 'better-sqlite3';
- * import { ArrayDB } from 'arraydb';
- * import { SQLiteDriver } from 'arraydb/sqlite';
+ * import { ArrayDB } from 'tabletop';
+ * import { SQLiteDriver } from 'tabletop/sqlite';
  *
  * type User = { id: number; name: string; age: number };
  *

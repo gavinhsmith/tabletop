@@ -35,8 +35,8 @@ function stripRowId<T extends Row>(row: WithRowId<T>): T {
  * **Usage:**
  * ```ts
  * import Database from 'better-sqlite3';
- * import { SQLiteDriver } from 'arraydb/sqlite';
- * import { ArrayDB } from 'arraydb';
+ * import { SQLiteDriver } from 'tabletop/sqlite';
+ * import { ArrayDB } from 'tabletop';
  *
  * type User = { id: number; name: string; age: number };
  *
