@@ -10,6 +10,7 @@ A TypeScript library for querying databases using familiar JavaScript array meth
 - **TypeScript native** — Full type safety with zero compromises
 - **Zero runtime dependencies** — Ships as CJS and ESM; peer dependencies (like `better-sqlite3`) are optional
 - **Fallback evaluation** — If a driver doesn't support a feature, `matchesFilter()` evaluates it in JavaScript
+- **TTL caching** — Opt-in result caching via `lru-cache`; configurable TTL and max entries, with runtime enable/disable
 
 ## Installation
 
@@ -93,6 +94,36 @@ const avgAge = users.reduce((sum, u) => sum + u.age, 0) / users.count();
 // count with filter
 const count = users.count({ age: { gt: 30 } });
 ```
+
+## Caching
+
+Pass a `cache` option to enable TTL result caching. Requires `lru-cache` as a peer dependency:
+
+```bash
+yarn add lru-cache
+```
+
+```ts
+import { ArrayDB } from 'tabletop';
+
+const db = new ArrayDB(driver, {
+  cache: {
+    ttl: 30_000,  // entries expire after 30 seconds
+    max: 500,     // keep at most 500 entries (default)
+  },
+});
+
+// Results are cached automatically
+const users = db.filter({ active: true }); // hits driver
+const users2 = db.filter({ active: true }); // cache hit — driver not called
+
+// Runtime control
+db.disableCache(); // bypass cache (also clears it)
+db.enableCache();  // resume caching
+db.clearCache();   // flush entries, stay enabled
+```
+
+Cache entries are keyed by operation and serialized filter. If you write directly through the driver, call `db.clearCache()` after the write or rely on TTL expiry to restore consistency.
 
 ## Filter Expressions
 
