@@ -7,9 +7,10 @@ const tsPlugin = () => typescript({ tsconfig: "./tsconfig.build.json", declarati
 
 /** @type {import('rollup').RollupOptions[]} */
 export default [
-  // Core JS
+  // Core JS (lru-cache is an optional peer dep — leave it external)
   {
     input: "src/index.ts",
+    external: ["lru-cache"],
     output: [
       { file: "dist/index.cjs", format: "cjs", sourcemap: true },
       { file: "dist/index.mjs", format: "es", sourcemap: true },
