@@ -103,7 +103,7 @@ export class ArrayDB<T extends Row> {
         ttl: options.cache.ttl,
         max: options.cache.max ?? 500,
         allowStale: false,
-        ttlAutopurge: true,
+        ttlAutopurge: false,
         // Use Date.now so tests can mock it to simulate TTL expiry.
         perf: { now: () => Date.now() },
       });
