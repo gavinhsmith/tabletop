@@ -30,10 +30,14 @@
     "clean": "rm -rf dist docs"
   },
   "peerDependencies": {
-    "better-sqlite3": ">=9.0.0"
+    "better-sqlite3": ">=9.0.0",
+    "lru-cache": ">=10.0.0"
   },
   "peerDependenciesMeta": {
     "better-sqlite3": {
+      "optional": true
+    },
+    "lru-cache": {
       "optional": true
     }
   },
@@ -53,6 +57,7 @@
     "better-sqlite3": "^12.9.0",
     "eslint": "^10.2.1",
     "eslint-config-prettier": "^10.1.8",
+    "lru-cache": "^11.3.5",
     "prettier": "^3.8.3",
     "rollup": "^4.60.2",
     "rollup-plugin-dts": "^6.4.1",

@@ -1658,6 +1658,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"lru-cache@npm:^11.3.5":
+  version: 11.3.5
+  resolution: "lru-cache@npm:11.3.5"
+  checksum: 10c0/5b54ef7b88afb4bd25b7a778f1b2b1cde32d9770913e530da34ab203cf0442413bcaa6e372800cbab9562557a4480e4d8bf32e3a368bb5a91b12218eca085c66
+  languageName: node
+  linkType: hard
+
 "lunr@npm:^2.3.9":
   version: 2.3.9
   resolution: "lunr@npm:2.3.9"
@@ -2204,6 +2211,7 @@ __metadata:
     better-sqlite3: "npm:^12.9.0"
     eslint: "npm:^10.2.1"
     eslint-config-prettier: "npm:^10.1.8"
+    lru-cache: "npm:^11.3.5"
     prettier: "npm:^3.8.3"
     rollup: "npm:^4.60.2"
     rollup-plugin-dts: "npm:^6.4.1"
@@ -2214,11 +2222,14 @@ __metadata:
     typescript-eslint: "npm:^8.59.1"
   peerDependencies:
     better-sqlite3: ">=9.0.0"
+    lru-cache: ">=10.0.0"
   dependenciesMeta:
     better-sqlite3:
       built: true
   peerDependenciesMeta:
     better-sqlite3:
+      optional: true
+    lru-cache:
       optional: true
   languageName: unknown
   linkType: soft
