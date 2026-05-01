@@ -147,7 +147,7 @@ export class SQLiteDriver<T extends Row> implements Driver<T> {
   /**
    * Returns all rows matching `filter` using a parameterized SQL `WHERE` clause.
    *
-   * @param filter - A structured filter expression translated to SQL by {@link buildWhereClause}.
+   * @param filter - A structured filter expression translated to a parameterized SQL `WHERE` clause.
    * @returns Every matching row as a plain JavaScript object.
    */
   fetchWhere(filter: Filter<T>): T[] {

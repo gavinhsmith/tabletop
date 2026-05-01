@@ -22,4 +22,5 @@
 
 export { ArrayDB } from './arraydb.js';
 export type { Driver, Row } from './driver.js';
-export type { Filter, FieldFilter } from './filter.js';
+export { matchesFilter } from './filter.js';
+export type { Filter, FieldFilter, FieldFilters } from './filter.js';
