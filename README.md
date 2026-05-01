@@ -183,20 +183,21 @@ Filters are Prisma-style objects that support field operators and logical combin
 
 ### ArrayDB<T>
 
-```ts
-class ArrayDB<T> {
-  filter(predicate: (item: T) => boolean | Filter<T>): ArrayDB<T>;
-  find(predicate: (item: T) => boolean | Filter<T>): T | undefined;
-  findIndex(predicate: (item: T) => boolean): number;
-  map<U>(fn: (item: T) => U): ArrayDB<U>;
-  forEach(fn: (item: T) => void): void;
-  some(predicate: (item: T) => boolean): boolean;
-  every(predicate: (item: T) => boolean): boolean;
-  reduce<U>(fn: (acc: U, item: T) => U, initial: U): U;
-  count(predicate?: (item: T) => boolean | Filter<T>): number;
-  close(): void;
-}
-```
+| Method | Description |
+|---|---|
+| `filter(predicate)` | Filter items using a function or `Filter<T>` expression. Returns a new `ArrayDB<T>`. |
+| `find(predicate)` | Find the first item matching a function or `Filter<T>` expression. |
+| `findIndex(predicate)` | Return the index of the first item matching a function. |
+| `map(fn)` | Transform items and return a new `ArrayDB<U>`. |
+| `forEach(fn)` | Iterate over each item and execute a function. |
+| `some(predicate)` | Return true if any item matches the predicate. |
+| `every(predicate)` | Return true if all items match the predicate. |
+| `reduce(fn, initial)` | Reduce items to a single value. |
+| `count(predicate?)` | Count items, optionally filtered by a function or `Filter<T>` expression. |
+| `close()` | Close the underlying driver and release resources. |
+| `enableCache()` | Resume caching. No-op if cache was never configured. |
+| `disableCache()` | Pause caching and clear current cache entries. |
+| `clearCache()` | Flush cache entries without changing enabled/disabled state. |
 
 ### Driver<T>
 
